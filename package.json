@@ -1,0 +1,8 @@
+{
+  "name": "codllers-fullstack",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "npm install --prefix codllers-backend && npm install --prefix codllers-frontend && npm run build --prefix codllers-frontend",
+    "start": "node codllers-backend/server.js"
+  }
+}
