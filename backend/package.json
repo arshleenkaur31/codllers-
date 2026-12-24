@@ -1,0 +1,16 @@
+{
+  "name": "codllers-backend",
+  "version": "1.0.0",
+  "description": "Backend for the Codllers website: newsletter, contact form and FAQ API, plus static hosting of the frontend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

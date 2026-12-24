@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Codllers: scribbles into solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="prog"></div>
+<svg class="doodles" aria-hidden="true">
+<svg x="4%" y="18%" overflow="visible"><path pathLength="1" d="M20 5 2 24l19 18M52 2 36 46M66 6l20 19-19 18"/></svg>
+<svg x="88%" y="24%" overflow="visible"><path pathLength="1" d="M20 0C4 2 18 24 0 27c18 3 4 25 20 27M36 0c16 2 2 24 20 27-18 3-4 25-20 27"/></svg>
+<svg x="7%" y="72%" overflow="visible"><path pathLength="1" d="M0 30c20-40 50 30 30 30S20 0 70 10s10 50 50 30M108 30l14 9-15 9"/></svg>
+<svg x="85%" y="68%" overflow="visible"><path pathLength="1" d="M24 2a22 20 0 1 0 2 0M16 17v4M34 16v5M14 29q11 10 23-1"/></svg>
+<svg x="48%" y="91%" overflow="visible"><path pathLength="1" d="M0 0l18 14L0 28M26 30h26"/></svg>
+</svg>
+<header><a class="logo" href="#"><i></i>CODLLERS</a>
+<button id="orb" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu"><a style="--i:0" href="#about"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg></b>About</a><a style="--i:1" href="#perks"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C9 7 7 6 7 4.5S10 2 12 7c2-5 5-4 5-2.5S15 7 12 7"/></svg></b>Perks</a><a style="--i:2" href="#events"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg></b>Events</a><a style="--i:3" href="#partners"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-8 12-8 12 0M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6"/></svg></b>Partners</a><a style="--i:4" href="#faq"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4zM9.5 9a2.500 2.500 0 1 1 2.500 2.500v.5M12 14.500v.1"/></svg></b>FAQ</a><a style="--i:5" href="#contact"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></b>Contact</a></nav></header>
+<main>
+<div class="hero">
+<canvas role="img" aria-label="Codllers"></canvas>
+<h1><span>Turning</span> <span>Scribbles</span> <span>into Solutions.</span></h1>
+<p>Bring a rough idea and build it with us.</p>
+<div><a class="btn" href="#contact">Join Codllers</a><a class="btn line" href="#about">See how it works</a></div>
+</div>
+<div class="tick" aria-hidden="true"><div></div></div>
+<section id="scribble"><p class="eyebrow">/ play</p><h2>Idea Reactor</h2>
+<p id="say" aria-live="polite">Pull the lever and get a project idea nobody asked for.</p>
+<div class="rig"><div class="reel"><span>Who?</span></div><div class="reel"><span>What?</span></div><div class="reel"><span>Twist?</span></div></div>
+<div><button class="btn" id="pull">Pull the lever</button> <button class="btn line" id="make" hidden>Compile it</button> <button class="btn line" id="copy" hidden>Copy idea</button></div>
+<pre id="term" hidden></pre>
+</section>
+<section id="about"><p class="eyebrow">/ process</p><h2>How an idea moves here</h2>
+<article class="card"><h3>Build</h3><p>Take the rough sketch and make a first working version.</p><code>git commit -m "Turning scribbles into solutions"</code></article>
+<article class="card"><h3>Break</h3><p>Test it hard, collect feedback and find the weak spots.</p></article>
+<article class="card"><h3>Innovate</h3><p>Improve what survived and show it to people.</p></article>
+</section>
+<div class="band perks"><section id="perks"><p class="eyebrow">/ perks</p><h2>Why people join Codllers</h2><div class="bento"><article class="perk"><span class="num">01</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></i><h3>Learn by building</h3><p>Real projects instead of slides. Pick up skills by making things.</p></article><article class="perk"><span class="num">02</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 20c0-7 12-7 12 0M16 6a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6"/></svg></i><h3>Find your crew</h3><p>Meet developers, designers and creators who want to make things.</p></article><article class="perk"><span class="num">03</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg></i><h3>Show your work</h3><p>Demo what you built to people who care about it.</p></article><article class="perk"><span class="num">04</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-5 4v-4H4z"/></svg></i><h3>Get feedback</h3><p>Hear honest thoughts from people a few steps ahead of you.</p></article><article class="perk"><span class="num">05</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.600 5.600 6.100.8-4.500 4.200 1.200 6.100L12 16.800 6.600 19.700l1.200-6.100L3.300 9.400l6.100-.8z"/></svg></i><h3>Earn recognition</h3><p>Get credit for the things you ship.</p></article><article class="perk"><span class="num">06</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10"/></svg></i><h3>Hear it first</h3><p>Find out about events, challenges and openings early.</p></article></div></section></div>
+<div class="band"><section id="events"><p class="eyebrow">/ events</p><h2>See you there</h2>
+<div class="ticket tile"><div class="stub"><b>NEXT</b><span><em></em> Announcing soon</span></div><div><h3>The next Codllers event</h3><p>Date, venue and registration will appear here. Follow along so you don't miss it.</p><a class="btn" href="#nl">Notify me</a></div></div></section></div>
+<div class="band alt"><section id="partners"><p class="eyebrow">/ partners</p><h2>Built with great company</h2></section>
+<div class="lg" aria-hidden="true"><div><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span><span>PARTNER LOGO</span></div></div>
+<section style="padding-top:40px"><p>Want to host or support a Codllers event? We would love to hear from you.</p><a class="btn line" style="margin-left:0" href="#contact">Become a partner</a></section></div>
+<div class="band tight"><section id="faq"><p class="eyebrow">/ faq</p><h2>Questions, answered</h2>
+<div id="faqlist"><details><summary>What is Codllers?</summary><p>Codllers is a community for turning rough scribbles into working solutions. You bring an idea, build it, break it on purpose, and make it better with people who like making things.</p></details>
+<details><summary>When and where will Codllers take place?</summary><p>Dates and venues are announced in the Events section of this page. The next event will appear there as soon as it is confirmed.</p></details>
+<details><summary>Who can participate in Codllers?</summary><p>Developers, designers, creators and curious beginners are welcome. Any specific eligibility rules will be listed with each event.</p></details>
+<details><summary>How do I register for Codllers?</summary><p>Registration opens with each event announcement. Use the Join the community button below to stay in the loop and be first to know.</p></details>
+<details><summary>Is there a registration fee?</summary><p>Fee details will be shared with each event announcement, so you will always know before you sign up.</p></details></div></section></div>
+<div class="band tight"><section id="contact"><div class="big"><p class="eyebrow">/ contact</p><h2>Bring your scribble.</h2><p>We will help you turn it into something real.</p><a class="btn" href="#nl">Join the community</a><a class="btn line" href="#hello" id="sayhi">Say hello</a></div></section></div>
+</main>
+<footer class="f"><div class="brand"><a class="logo" href="#"><i></i>CODLLERS</a><p>Turning scribbles into solutions, one idea at a time.</p><div class="soc"><a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4zM6 4v1M11 9h4v2c1-3 7-3 7 2v7h-4v-6c0-3-3-3-3 0v6h-4z"/></svg></a><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M17 7v.1"/></svg></a></div></div>
+<div><h4>Quick links</h4><a href="#about">About</a><a href="#perks">Perks</a><a href="#events">Events</a><a href="#faq">FAQ</a></div>
+<div><h4>For participants</h4><a href="#events">All events</a><a href="#scribble">Idea Reactor</a><a href="#contact">Join us</a></div>
+<div><h4>For organizers</h4><a href="#partners">Partner with us</a><a href="#partners">Sponsorships</a><a href="#contact">Contact</a></div>
+<div><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></div>
+<div><h4>Newsletter</h4><p class="nlp">Stay updated with the latest events and opportunities.</p>
+<form class="nl" id="nl"><input type="email" name="email" required placeholder="Enter your email" aria-label="Email address"><button aria-label="Subscribe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></button></form><p class="nlm" id="nlm" aria-live="polite"></p></div>
+<small>&copy; 2026 Codllers. All rights reserved.</small></footer>
+<canvas id="bg" aria-hidden="true"></canvas>
+<button id="bgs" aria-label="Change background"></button>
+<dialog id="hello" aria-labelledby="ht"><form id="helloform"><h3 id="ht">Say hello</h3>
+<label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Message<textarea name="message" required minlength="5" maxlength="2000" rows="4"></textarea></label>
+<p id="hm" aria-live="polite"></p>
+<div><button class="btn" type="submit">Send</button> <button class="btn line" type="button" id="hx">Close</button></div></form></dialog>
+<script src="js/main.js" defer></script>
+</body>
+</html>
