@@ -1,0 +1,2346 @@
+.app {
+  min-height: 100vh;
+  background-color: #1e1e1e; /* Editor Grey */
+  color: #e0e0e0;
+  overflow-x: hidden; /* Prevent horizontal scroll globally */
+
+  /* Blueprint Grid Pattern */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px; /* Larger grid squares */
+  position: relative;
+  cursor: none; /* Hide default cursor */
+}
+
+a, button, input, textarea {
+  cursor: none; /* Ensure interactive elements also hide cursor */
+}
+
+/* Navbar Styles */
+.navbar {
+  background: rgba(30, 30, 30, 0.95); /* Semi-transparent Editor Grey */
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  width: 100%;
+  height: auto;
+  min-height: 80px;
+  top: 0;
+  z-index: 1000;
+  /* Removed backdrop filter for pure opaque black "like before" if needed, 
+     but kept subtle just in case. If "like before" meant step 404, it didn't have blur on base class. */
+}
+
+/* ... */
+
+  /* The actual dropdown container */
+  .mobile-links-container {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: 100%; /* Drops directly below the navbar header */
+    
+    /* Pure Black & White style */
+    background: #000000; 
+    
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0 0 15px 15px;
+    
+    padding: 1rem 0;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    z-index: 999;
+    
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-links-container .navlink {
+    display: block;
+    margin: 10px 0;
+    text-align: center;
+    font-family: 'Mokoto', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    width: 100%;
+    padding: 10px 0;
+    color: #fff;
+    transition: background 0.3s, color 0.3s;
+  }
+  
+  .mobile-links-container .navlink:active, 
+  .mobile-links-container .navlink:hover {
+     background-color: rgba(255, 255, 255, 0.1); /* White hover */
+     color: #fff;
+  }
+
+/* when page scrolls add subtle blur and stronger shadow */
+.navbar-scrolled {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+}
+
+/* In your Navbar.css or App.css file */
+
+/* Add this new rule for the link wrapping the logo and text */
+.navbar-logo a {
+  display: flex;         /* Lays out items in a row */
+  align-items: center;   /* Vertically centers them next to each other */
+  gap: none;           /* Adds space between the logo and the name */
+  text-decoration: none; /* Removes the link underline */
+}
+
+/* Style the logo image as before */
+.navbar-logo img {
+  height: 50px;
+  /* ... any other styles like filter for glow ... */
+}
+
+/* Add this new rule to style the name */
+.navbar-logo h1 {
+  font-family: 'Mokoto'; /* Or your brand font */
+  font-size: 1.8rem;
+  color: #fff;
+  margin: 0; /* Removes default margins */
+}
+
+.navbar-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-links a {
+  margin-left: 2rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'Mokoto';
+  font-weight: 1000;
+  transition: color 0.3s;
+  position: relative;
+  z-index: 2;
+}
+
+.nav-indicator {
+  position: absolute;
+  height: 4px; /* Slightly thicker for visibility */
+  background-color: #ff0000; /* Neon red to match theme */
+  bottom: -5px;
+  border-radius: 4px;
+  box-shadow: 0 0 10px #ff0000; /* Neon glow */
+  pointer-events: none;
+  z-index: 1;
+}
+
+.navbar-links a:hover {
+  color: #ffffff;
+  filter: drop-shadow(0 0 4px rgba(255, 0, 0, 0.7));
+}
+
+/* --- Desktop/Mobile Visibility --- */
+.desktop-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.mobile-navbar {
+  display: none; /* Hidden by default on desktop */
+}
+
+/* --- Mobile Menu Styles (Glassmorphism + Neon) --- */
+@media (max-width: 900px) {
+  .desktop-navbar {
+    display: none;
+  }
+
+  .mobile-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    position: relative;
+  }
+
+  /* The actual dropdown container */
+  .mobile-links-container {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: 100%; 
+    
+    background: #000000; 
+    
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0 0 15px 15px;
+    
+    padding: 1rem 0;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+    z-index: 999;
+    
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-links-container .navlink {
+    display: block;
+    margin: 10px 0;
+    text-align: center;
+    font-family: 'Mokoto', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    width: 100%;
+    padding: 10px 0;
+    color: #fff;
+    transition: background 0.3s, color 0.3s;
+  }
+  
+  .mobile-links-container .navlink:active, 
+  .mobile-links-container .navlink:hover {
+     background-color: rgba(255, 255, 255, 0.1);
+     color: #ffffff;
+  }
+
+  /* Ensure toggle is visible in mobile-navbar and overrides generic button styles */
+  .mobile-toggle { 
+    display: inline-flex;
+    background: transparent !important; /* Override generic button blue */
+    padding: 0.5rem; /* Reduce padding vs generic button */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border matching theme */
+    border-radius: 8px; /* Square-ish radius instead of pill */
+    color: #fff; /* Ensure icon is white */
+  }
+  
+  .mobile-toggle:hover {
+     background: rgba(255, 255, 255, 0.1) !important;
+     transform: none; /* simple hover */
+  }
+}
+
+/* Button Styles */
+button {
+  background: #ff0000;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.3s, background 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #cc0000;
+}
+
+/* Section Styles */
+section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  scroll-margin-top: 100px; /* Account for fixed navbar */
+}
+
+/* Hero Section Styles */
+.hero {
+  margin-top: none;        /* removes any gap above hero */
+  padding-top: 8%;       /* removes any padding above hero */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20,50 Q35,35 50,50 T80,50' fill='none' stroke='%23007bff' stroke-width='0.5'/%3E%3Ccircle cx='30' cy='40' r='5' fill='none' stroke='%23ff9999' stroke-width='0.5'/%3E%3Crect x='60' y='30' width='10' height='10' fill='none' stroke='%239cfeff' stroke-width='0.5'/%3E%3Cpath d='M70,70 l5,-5 l5,5 l5,-5' stroke='%23d9ff9c' fill='none' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-size: 100px 100px;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column; /* Stacks items vertically */
+  align-items: center;   /* Centers items horizontally */
+  position: relative;
+  z-index: 1;
+}
+
+/* Style the title */
+.hero h1 {
+  /* font-family: 'Fredoka', sans-serif; Removed to use global Mokoto */
+  font-weight: 700; /* Specify the bold weight */
+  font-size: 6rem;
+  color: #ff0000;
+  -webkit-text-stroke: 2px black;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 3rem; /* Reduced from 6rem */
+    -webkit-text-stroke: 1px black; /* thinner stroke */
+  }
+}
+
+/* Style the tagline to sit cleanly below the title */
+.tagline {
+  /* font-family: 'Nunito', sans-serif; Removed to use global body font */
+  font-style: italic; /* Ensure it's italic */
+  font-size: 1.8rem; /* You may want to increase the size a bit */
+  color: #ffffff;
+  margin-top: 0.5em;
+}
+
+@media (max-width: 768px) {
+  .tagline {
+    font-size: 1.2rem;
+    padding: 0 1rem;
+    text-align: center;
+  }
+}
+
+.icon-container {
+  position: absolute;
+  left: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lightbulb-svg {
+  display: block;
+  transform: rotate(-18deg);
+  transition: transform 300ms ease, filter 300ms ease, opacity 300ms ease;
+  filter: drop-shadow(0 12px 18px rgba(255,235,59,0.12)) drop-shadow(0 6px 28px rgba(0,123,255,0.06));
+  opacity: 0.98;
+  will-change: transform, filter;
+}
+
+/* subtle pulsing glow */
+@keyframes bulb-pulse {
+  0% { filter: drop-shadow(0 8px 12px rgba(255,235,59,0.12)) drop-shadow(0 4px 18px rgba(0,123,255,0.04)); }
+  50% { filter: drop-shadow(0 18px 28px rgba(255,235,59,0.22)) drop-shadow(0 8px 36px rgba(0,123,255,0.08)); }
+  100% { filter: drop-shadow(0 8px 12px rgba(255,235,59,0.12)) drop-shadow(0 4px 18px rgba(0,123,255,0.04)); }
+}
+
+.laptop-container {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.laptop-svg {
+  display: block;
+  transform: rotate(18deg);
+  transition: transform 300ms ease, filter 300ms ease, opacity 300ms ease;
+  opacity: 0.98;
+  will-change: transform, filter;
+}
+
+/* animate the laptop glow group the same as the bulb 
+.laptop-svg g {
+  animation: bulb-pulse 2.5s ease-in-out infinite;
+} */
+
+/* shrink / reposition on small screens so it doesn't obstruct content */
+@media (max-width: 900px) {
+  .icon-container {
+    left: 2%;
+    top: 8%;
+    transform: translateY(0) rotate(-14deg);
+  }
+  .lightbulb-svg {
+    width: 80px;
+    height: 80px;
+    transform: rotate(-14deg);
+  }
+}
+@media (max-width: 900px) {
+  .laptop-container {
+    right: 2%;
+    top: 8%;
+    transform: translateY(0) rotate(14deg);
+  }
+  .laptop-svg {
+    width: 96px;
+    height: 68px;
+    transform: rotate(14deg);
+  }
+}
+
+/* Import these fonts from Google Fonts in your index.html or main CSS file */
+/* @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Fira+Code:wght@700&family=Inter:wght@400;500&display=swap'); */
+
+@keyframes pulse-border {
+  0% { border-color: rgba(255, 255, 255, 0.4); }
+  50% { border-color: rgb(255, 255, 255); }
+  100% { border-color: rgba(255, 255, 255, 0.4); }
+}
+
+.about-techverse {
+  background-image:
+    linear-gradient(rgba(57, 255, 20, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  padding: 0;
+  font-family: 'Mokoto';
+  color: #c9d1d9;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-title-techverse {
+  font-family: 'Mokoto';
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 3rem;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 
+               0 0 15px rgba(255, 255, 255, 0.5);
+  letter-spacing: 4px;
+}
+
+@media (max-width: 768px) {
+  .about-title-techverse {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.main-content-techverse {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.text-card-techverse, .photos-card-techverse {
+  flex: 1;
+  max-width: 800px;
+  min-width: 300px;
+  padding: 2.5rem;
+  background: rgb(0, 0, 0);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgb(255, 255, 255);
+  border-radius: 12px;
+  animation: pulse-border 3s infinite;
+}
+
+.text-card-techverse p {
+  font-family: 'Mokoto';
+  font-size: 1.3rem;
+  line-height: 1.8;
+  color: #ffffff;
+}
+
+.photos-card-techverse {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 450px;
+  animation-delay: -1.5s; /* Offset animation */
+}
+
+.stats-cards-techverse {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.stat-card-techverse {
+  flex: 1 1 300px; /* Min width 300px, but can grow */
+  max-width: 350px; /* Don't stretch too wide */
+  /* Remove width constraint if previously set, but flex-basis handles it */
+}
+
+.stat-card-techverse {
+  padding: 2rem;
+  background: rgb(0, 0, 0);
+  border: 1px solid rgb(255, 255, 255);
+  border-radius: 12px;
+  animation: pulse-border 3s infinite;
+  text-align: left;
+}
+
+.stat-card-techverse:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.356);
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.stat-header h4 {
+  font-family: 'Mokoto';
+  font-size: 1.6rem;
+  color: #fff;
+  margin: 0;
+}
+
+.stat-header svg {
+  color: #ff0000;
+}
+
+.stat-value {
+  font-family: 'Mokoto';
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+  color: #ff0000; /* Cyan */
+}
+
+.stat-desc {
+  font-family: 'Mokoto';
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #aeb8c4;
+}
+
+/* UPDATED: Left Doodle Container */
+.doodle-left-center {
+    position: absolute;
+    left: 10%; /* Moved it in slightly */
+    top: 8rem;  /* CHANGED: Position from the top, not center */
+    transform: translateY(-50%) rotate(-15deg); /* Vertically centers it on the 8rem line */
+    z-index: 3;
+    opacity: 0.7;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+}
+
+/* UPDATED: Right Doodle Container */
+.doodle-right-center {
+    position: absolute;
+    right: 10%; /* Moved it in slightly */
+    top: 8rem;   /* CHANGED: Position from the top, not center */
+    transform: translateY(-50%) rotate(15deg); /* Vertically centers it on the 8rem line */
+    z-index: 3;
+    opacity: 0.7;
+    pointer-events: none;
+    display: flex;
+    justify-content: center; /* CORRECTED: 'top' is not a valid value */
+}
+
+/* Optional: Add a subtle animation to the doodles */
+.code-tags-doodle path, .rocket-doodle path, .rocket-doodle rect, .rocket-doodle circle {
+    animation: doodlePulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes doodlePulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+    100% { transform: scale(1); opacity: 0.7; }
+}
+
+
+/* Responsive adjustments for new doodles */
+@media (max-width: 900px) {
+    .doodle-left-center, .doodle-right-center {
+        width: 60px; /* Make them smaller */
+        height: 60px;
+        top: 10%; /* Move them higher up */
+        transform: translateY(0) rotate(5deg);
+    }
+    .doodle-left-center {
+        left: 2%;
+    }
+    .doodle-right-center {
+        right: 2%;
+    }
+}
+
+@media (max-width: 500px) {
+    /* Hide doodles on very small screens if they clutter the layout */
+    .doodle-left-center, .doodle-right-center {
+        display: none;
+    }
+}
+
+/* Perks & Benefits Section Styles */
+.perks-techverse {
+  /* This ensures the background is consistent with your about section */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0) 1px, transparent 1px);
+  background-size: 30px 30px;
+  padding: 6rem 2rem;
+  font-family: 'Mokoto';
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.perk-icon {
+  margin-bottom: 0.5rem; /* Moved margin here */
+}
+
+.gradient-heading {
+  /* Set your desired font styles */
+  font-family: 'Mokoto'; /* Replace with the actual font of "Perks & Benefits" */
+  font-size: 5rem; /* Adjust as needed */
+  font-weight: bold; /* Adjust as needed */
+  text-align: center;
+
+  /* Define the gradient */
+ background: linear-gradient(90deg, #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+
+  /* Clip the background to the text itself */
+  -webkit-background-clip: text; /* For WebKit browsers (Chrome, Safari) */
+  background-clip: text;
+
+  /* Make the text transparent so the background gradient shows through */
+  -webkit-text-fill-color: transparent; /* For WebKit browsers */
+  color: transparent; /* Fallback for other browsers, though -webkit-text-fill-color is widely supported for this effect */
+
+  /* Optional: for better cross-browser support on text transparency */
+  display: inline-block; /* Ensure the element behaves correctly with text properties */
+}
+
+/* Certificate - Neon Green */
+.icon-certificate {
+  color: #ff0000;
+}
+
+/* Goodies - Neon Pink */
+.icon-goodies {
+  color: #ff0000;
+}
+
+/* Connection - Neon Yellow */
+.icon-connection {
+  color: #ff0000;
+}
+
+/* Experience - Neon Orange */
+.icon-experience {
+  color: #ff0000;
+}
+
+/* Mentorship - Neon Purple */
+.icon-mentorship {
+  color: #ff0000;
+}
+
+/* Recognition - Neon Cyan */
+.icon-recognition {
+  color: #ff0000;
+}
+
+.perks-grid-techverse {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.perk-card-techverse {
+  /* Flex items */
+  flex: 1 1 300px; /* Basis of 300px */
+  max-width: 350px; /* Limit width to keep them looking like cards */
+
+  /* This uses the exact same glass effect as your about section cards */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem;
+  background: rgb(0, 0, 0);
+  backdrop-filter: blur(8px);
+  border: 1px solid #ffffff;
+  border-radius: 12px;
+  animation: pulse-border 3s infinite;
+  min-height: 250px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.perk-card-techverse:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 30px #ffffff;
+}
+
+.perk-card-techverse h3 {
+  font-family: 'Mokoto';
+  font-size: 1.8rem;
+  color: #fff;
+  margin: 0;
+}
+
+/* Ensure you have a CSS class like this defined for the card container */
+.perks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  /* Add padding/margin as needed */
+}
+
+/* Continue button used in Perks and Benefits sections */
+.perks-continue {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.continue-btn {
+  font-family: 'Mokoto';
+  background-color: #000; /* CHANGED: Black background */
+  color: #fff;
+  border: 2px solid #333; /* ADDED: Subtle dark border for definition */
+  padding: 1rem 2.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Added a subtle initial shadow */
+}
+
+.continue-btn:hover{
+  font-family: 'Mokoto';
+  transform: translateY(-3px);
+  background-color: #1a1a1a; /* Slightly lighter black on hover */
+  border-color: #ffffff; 
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 15px rgb(255, 255, 255); /* Enhanced shadow with neon glow */
+  color: red;
+}
+
+/* Arrow Styling - No change needed here */
+.continue-arrow {
+  display: inline-block;
+  color: #fff;
+  transition: transform 0.22s ease;
+}
+
+.continue-btn:hover .continue-arrow,
+.continue-btn:focus .continue-arrow {
+  transform: translateX(6px);
+}
+
+/* src/components/Perks.css */
+
+/* General Doodle Styles for Perks Section */
+.perks-doodle {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.perks-doodle svg {
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.4));
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Specific positioning for the doodles */
+.perks-doodle-magnifying-glass {
+  top: 10%;
+  left: 5%;
+  transform: rotate(-20deg);
+}
+
+.perks-doodle-vr-headset {
+  top: 15%;
+  right: 5%;
+  transform: rotate(15deg);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+  .perks-doodle svg {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+@media (max-width: 600px) {
+  .perks-doodle {
+    display: none;
+  }
+}
+
+/* UPDATED rule for the copyright section */
+.perk-card-techverse * {
+  font-family: 'Mokoto' !important; /* Change to your desired font */
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+
+/* FAQ.css */
+
+/* Reusing the techverse-section class for consistency */
+.faq-section-techverse {
+  background-image:
+    linear-gradient(rgba(173, 20, 255, 0.212) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  padding: 6rem 2rem;
+  font-family: 'Mokoto';
+  color: #ffffff; /* Light grey text */
+  position: relative;
+  overflow: hidden;
+}
+
+.faq-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: flex-start; /* Align items to the left */
+  gap: 4rem; /* Space between heading and questions */
+  align-items: flex-start; /* Align items to the top */
+}
+
+.faq-heading-area {
+  flex: 0 0 350px; /* Fixed width for the heading column */
+  /* This ensures the heading column doesn't shrink too much */
+  min-width: 280px;
+  padding-right: 2rem;
+}
+
+.faq-main-heading {
+  font-family: 'Mokoto'; /* Using your doodle font */
+  font-size: 4.5rem; /* Large font size */
+  line-height: 1; /* Tight line height */
+  color: #ffffff; /* A soft white for the heading */
+  margin: 0;
+}
+
+.faq-items-area {
+  flex-grow: 1; /* Takes up remaining space */
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(255, 0, 0, 0.08); /* Thin red neon border */
+  padding: 1.5rem 0;
+  transition: background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.faq-item:first-child {
+    border-top: 1px solid rgba(0, 255, 255, 0.1); /* Top border for the first item */
+}
+
+
+.faq-question {
+  font-family: 'Mokoto';
+  display: flex;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: 500;
+  color: #ffffff; /* Cyan for questions */
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.faq-question:hover,
+.faq-question:focus {
+  color: #ff4d4d; /* brighter red on hover/focus to match theme */
+  filter: drop-shadow(0 8px 24px rgba(255,77,77,0.22)); /* subtle red glow on hover/focus */
+  outline: none;
+  background: transparent; /* explicitly set transparent background */
+}
+
+/* Remove any default blue outline */
+.faq-question:focus-visible {
+  outline: 2px solid #ff4d4d; /* red outline for keyboard navigation */
+  outline-offset: 4px;
+}
+
+
+.faq-toggle-icon {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-right: 1.5rem;
+  color: #ff0000; /* red theme for the toggle icon */
+  min-width: 20px; /* Ensure icon doesn't shift text */
+  text-align: center;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.faq-answer {
+  font-family: 'Mokoto';
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #ffffff; /* Lighter grey for answer text */
+  padding: 1rem 0 0 3.5rem; /* Align with question text */
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .faq-container {
+    flex-direction: column; /* Stack heading and questions on small screens */
+    gap: 2rem;
+  }
+
+  .faq-heading-area {
+    flex: none; /* Remove fixed width */
+    width: 100%;
+    padding-right: 0;
+    text-align: center; /* Center the heading on small screens */
+  }
+
+  .faq-main-heading {
+    font-size: 3.5rem; /* Adjust font size for smaller screens */
+  }
+
+  .faq-item.open {
+      padding-left: 0.5rem; /* Adjust padding for smaller screens */
+  }
+
+  .faq-answer {
+      padding-left: 2.5rem; /* Adjust padding for smaller screens */
+  }
+}
+
+.faq-section-techverse {
+  position: relative; /* already present, keep */
+  overflow: visible;  /* allow doodles to sit outside if needed */
+}
+
+/* Ensure main FAQ content renders above doodles */
+.faq-container {
+  position: relative;
+  z-index: 2; /* content above doodles */
+}
+
+
+/* Footer.css */
+
+.footer-techverse {
+  background-color: #000000; /* Pure black background */
+  color: #c9d1d9; /* Light grey text for readability */
+  padding: 4rem 2rem 2rem 2rem;
+  font-family: 'Mokoto'; /* Consistent tech font */
+  border-top: 1px solid rgba(0, 255, 255, 0.2); /* Neon top border */
+}
+
+@media (max-width: 768px) {
+  .footer-techverse {
+    padding: 4rem 1rem 2rem 1rem; /* Reduced horizontal padding */
+  }
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive 3-column layout */
+  gap: 3rem;
+  padding-bottom: 3rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid #333; /* Separator line */
+}
+
+.footer-column h3 {
+  font-family: 'Mokoto';
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 1rem;
+}
+
+.footer-column a {
+  color: #c9d1d9;
+  text-decoration: none;
+  transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.footer-column p {
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.subscribe-form input {
+  font-family: 'Mokoto';
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: #111;
+  border: 1px solid #444;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.subscribe-form input:focus {
+  font-family: 'Mokoto';
+  outline: none;
+  border-color: #ffffff;
+}
+
+.subscribe-form button {
+  font-family: 'Mokoto';
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: transparent;
+  border: 1px solid #fff;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.subscribe-form button:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+.footer-brand {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.footer-brand h1 {
+  font-family: 'Mokoto';
+  font-size: 5rem;
+  font-weight: 800;
+  letter-spacing: 0.5rem;
+  color: #fff;
+  margin: 0;
+}
+
+.footer-bottom {
+  font-family: 'Mokoto';
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+/* This is the main container for your logo and text */
+.logo-container {
+  display: flex;          /* Puts items in a row */
+  align-items: center;    /* Vertically aligns the logo and text */
+  justify-content: center;/* Horizontally centers the whole group */
+  gap: none;              /* Adds space between the logo and text */
+  margin-top: 20px;       /* Adds some space above the logo group */
+  margin-bottom: 20px;
+}
+
+/* This styles the logo image itself */
+.footer-logo {
+  height: 40px; /* Adjust this value to make your logo bigger or smaller */
+  width: auto;  /* Keeps the logo's proportions correct */
+}
+
+/* Styles for the "CODLLERS" text next to the logo */
+.logo-container h1 {
+  font-family: 'Mokoto'; /* Change 'Arial' to your desired font */
+  font-size: 1.5rem; /* Example font size, adjust as needed */
+  margin: 0;         /* Removes default margins for better alignment */
+  color: white;
+}
+
+/* Optional: Styles for the copyright section if needed */
+.copyright-section {
+  font-family: 'Mokoto';
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #888;
+  padding: 0 20px;
+}
+
+/* Add this new code to the end of your Footer.css file */
+
+/* 1. Targets the paragraph text under the "Subscribe" title */
+.footer-column p {
+  font-family: 'Mokoto'; /* Change 'Arial' to your desired font */
+}
+
+/* UPDATED rule for the copyright section */
+.footer-bottom, .footer-bottom * {
+  font-family: 'Mokoto' !important; /* Change to your desired font */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .footer-brand h1 {
+    font-size: 3rem;
+    letter-spacing: 0.2rem;
+  }
+
+  .footer-bottom {
+    font-family: 'Mokoto';
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+/* CTA.css */
+
+.cta-section {
+  /* This reuses your dark theme background for consistency */
+  padding: 2rem, 2rem;
+  font-family: 'Fredoka', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-card {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 4rem;
+  border-radius: 20px;
+  text-align: center;
+  
+  /* The beautiful blue-to-pink gradient */
+  background: linear-gradient(135deg, red , #ffffff);
+  
+  /* Soft shadow to make it pop */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.cta-card h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #111; /* Dark text for contrast on the light gradient */
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.cta-card p {
+  font-size: 1.2rem;
+  color: #333;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto 2.5rem auto; /* Center the paragraph and add space below */
+}
+
+/* CTA.css */
+
+/* ... (keep existing styles above) ... */
+
+.cta-button {
+  font-family: 'Mokoto';
+  background-color: #000; /* CHANGED: Black background */
+  color: #fff;
+  border: 2px solid #333; /* ADDED: Subtle dark border for definition */
+  padding: 1rem 2.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Added a subtle initial shadow */
+}
+
+.cta-button:hover {
+  font-family: 'Mokoto';
+  transform: translateY(-3px);
+  background-color: #1a1a1a; /* Slightly lighter black on hover */
+  border-color: #ffffff; 
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 15px rgb(255, 255, 255); /* Enhanced shadow with neon glow */
+}
+
+.gradient-heading {
+  font-family: 'Mokoto';
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  text-align: center;
+  margin-bottom: 4rem;
+  background: linear-gradient(90deg, #fff, #ccc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.4); /* Subtle glow for gradient text */
+}
+
+/* Global Heading Glow Utility */
+.glow-text {
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.8),
+               0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+  .logo-card {
+    padding: 1rem;
+    min-height: 120px;
+  }
+  
+  .logo-card img {
+    transform: scale(1.3); /* Larger logos on mobile */
+  }
+
+  .main-heading {
+    font-size: 2.8rem !important;
+    letter-spacing: 2px;
+  }
+
+  .about-techverse, .perks-techverse, .partners-container {
+    padding: 4rem 1rem !important;
+  }
+
+  .perks-grid-techverse {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem;
+  }
+
+  .main-content-techverse {
+    margin: 0 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-heading {
+    font-size: 2.2rem !important;
+  }
+  
+  .logo-card img {
+    transform: scale(1.5); /* Even larger on very small screens */
+  }
+}
+
+.cta-section * {
+  font-family: 'Mokoto' !important; /* Change to your desired font */
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cta-card {
+    padding: 1.5rem;
+  }
+  .cta-card h2 {
+    font-size: 2.2rem;
+  }
+  .cta-card p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .faq-main-heading {
+    font-size: 3rem;
+  }
+  .faq-question {
+    font-size: 1.1rem;
+  }
+  .faq-toggle-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+  }
+}
+
+/* Responsive adjustments for the title */
+@media (max-width: 768px) {
+  .perks-title-techverse {
+    font-size: 3.5rem;
+  }
+}
+
+/* FAQ enhancements */
+.faq-main-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  padding: 4rem 1rem;
+  /* Dark panel wrapper to match Perks boxes */
+  background: rgba(0,0,0,0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 4px 12px rgba(255,0,0,0.02);
+}
+
+.faq-search input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  color: #fff;
+  margin-top: 1.2rem;
+}
+
+.faq-items-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faq-item {
+  /* Dark glass card similar to .perk-card-techverse */
+  background: rgb(0, 0, 0);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 0.5rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 2px 8px rgba(255,0,0,0.02);
+  /* Use the same subtle pulsing border animation as Perks */
+  animation: pulse-border 3s infinite;
+}
+
+/* Accent the card border when hovering the item */
+.faq-item:hover {
+  border-color: rgba(255,0,0,0.12);
+  box-shadow: 0 14px 44px rgba(0,0,0,0.6), 0 6px 18px rgba(255,0,0,0.04);
+}
+
+/* Slight staggering for a nicer visual rhythm */
+.faq-items-area > .faq-item:nth-child(2n) {
+  animation-delay: 0.2s;
+}
+.faq-items-area > .faq-item:nth-child(3n) {
+  animation-delay: 0.4s;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-family: 'Mokoto';
+  font-size: 1.2rem;
+  padding: 1rem;
+  cursor: pointer;
+}
+
+.faq-toggle-icon {
+  font-size: 1.6rem;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff0000;
+}
+
+/* Make the toggle icon brighten and nudge when the parent is hovered/focused */
+.faq-question:hover .faq-toggle-icon,
+.faq-question:focus .faq-toggle-icon {
+  color: #ff7a7a;
+  transform: scale(1.06);
+}
+
+.faq-icon {
+  margin-left: auto;
+  opacity: 0.95;
+  display: flex;
+}
+
+/* Red accent for the FAQ icon SVGs */
+.faq-icon svg {
+  color: #ff0000;
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 6px 18px rgba(255,0,0,0.14));
+  transition: transform 0.28s ease, filter 0.28s ease, opacity 0.28s ease;
+}
+
+/* Slight lift and stronger glow for the svg icon when hovering the question */
+.faq-question:hover .faq-icon svg,
+.faq-question:focus .faq-icon svg {
+  transform: translateY(-2px) scale(1.02);
+  filter: drop-shadow(0 10px 30px rgba(255,77,77,0.22));
+}
+
+.faq-answer {
+  padding: 0 1rem 1rem 1rem;
+  color: #dfe7ee;
+  line-height: 1.6;
+  transition: border-left 0.28s ease, padding-left 0.28s ease;
+}
+
+/* Open state accents */
+.faq-item.open {
+  border-color: rgba(255,0,0,0.22);
+  box-shadow: 0 8px 30px rgba(255,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+.faq-item.open .faq-toggle-icon {
+  transform: rotate(90deg);
+  color: #ff4d4d;
+}
+
+.faq-item.open .faq-answer {
+  border-left: 3px solid rgba(255,0,0,0.18);
+  padding-left: 1rem;
+}
+
+.faq-answer-inner {
+  padding-top: 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .faq-main-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .about-title-techverse {
+    font-size: 3.5rem;
+  }
+  .main-content-techverse {
+    flex-direction: column;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar-links {
+    display: none;
+  }
+  
+  section {
+    padding: 2rem 1rem;
+  }
+}
+
+/* ======================================= */
+/* 0. FONT IMPORT                          */
+/* ======================================= */
+/* --- Place this at the START of your CSS file --- */
+@font-face {
+    font-family: 'Mokoto';
+    /* 🚨 IMPORTANT: Replace 'path/to/Mokoto.ttf' with the actual path to your font file */
+    src: url('path/to/Mokoto.ttf') format('truetype'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* ======================================= */
+/* 1. PAGE CONTAINER STYLES                */
+/* ======================================= */
+.page-panel-techverse {
+    /* 🚨 Remove the box styles for the main container */
+    padding: 2rem;
+    background: transparent; /* Changed from rgb(0,0,0) */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none; /* <-- REMOVE BORDER */
+    border-radius: 0;
+    box-shadow: none;
+    animation: none; /* <-- REMOVE ANIMATION */
+    color: #dfe7ee;
+}
+
+/* Responsive sponsor grid */
+.page-panel-techverse .sponsors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+/* ======================================= */
+/* 2. MAIN HEADING                         */
+/* ======================================= */
+.sponsors-heading {
+  font-family: 'Mokoto';
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  text-align: center;
+  color: #fff;
+  margin-bottom: 40px;
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+}
+
+/* ======================================= */
+/* 3. TAGLINE BELOW HEADING                */
+/* ======================================= */
+.sponsors-tagline {
+    /* Font will now be available because of @font-face */
+    font-family: 'Mokoto', sans-serif; 
+    font-size: 1.2em;
+    text-align: center;
+    color: #ffffff;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-bottom: 2.2rem;
+}
+
+/* ======================================= */
+/* 4. SPONSOR CARDS                        */
+/* ======================================= */
+.sponsor-card {
+    padding: 1.5rem;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgb(255, 0, 0);
+    border-radius: 12px;
+    animation: pulse-border 3s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    font-family: 'Mokoto';
+    text-align: center;
+    color: #ffffff;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 0px 2px rgb(255, 0, 0), inset 0 1px 0 rgb(255, 0, 0);
+}
+
+.sponsor-card:hover {
+    transform: translate(-6px);
+    box-shadow: 0 0px 1px rgb(255, 0, 0), 0 6px 20px rgb(255, 0, 0);
+}
+
+/* ======================================= */
+/* 5. PLACEHOLDER LINE (BOTTOM TEXT)       */
+/* ======================================= */
+.page-panel-techverse p.muted {
+    font-family: 'Mokoto';
+    font-size: 1em;
+    text-align: center;
+    color: #ffffff;
+    margin-top: 1.5rem;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+}
+
+/* ======================================= */
+/* 6. BODY STYLING & NAV FIX               */
+/* ======================================= */
+body {
+    font-family: 'Mokoto';
+    background-color: #111;
+    color: #ffffff;
+    padding-top: 80px;
+    margin: 0;
+    overflow-x: hidden; /* Double protection against horizontal overflow */
+}
+
+/* ======================================= */
+/* 7. MAIN HEADING (GLOBAL OVERRIDE)       */
+/* ======================================= */
+.main-heading {
+    font-family: 'Mokoto' !important;
+    font-weight: 700 !important;
+    font-size: 4.5em !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+}
+
+/* ======================================= */
+/* 8. RESPONSIVENESS                      */
+/* ======================================= */
+@media (max-width: 768px) {
+    .main-heading {
+        font-size: 2.5em;
+    }
+
+    .page-panel-techverse .sponsors-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ======================================= */
+/* 9. BORDER ANIMATION KEYFRAMES           */
+/* ======================================= */
+@keyframes pulse-border {
+    0%, 100% {
+        border-color: rgb(255, 0, 0);
+    }
+    50% {
+        border-color: rgb(255, 255, 255);
+    }
+}
+
+/* --- FILE EXPLORER STYLES --- */
+.file-explorer-section {
+  padding: 4rem 2rem;
+  background: #1e1e1e;
+  color: #ccc;
+  display: flex;
+  justify-content: center;
+}
+
+.explorer-container {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  height: 80vh; /* Fixed height for scrollable content */
+  border: 1px solid #333;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  background: #252526; /* VS Code BG */
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.explorer-sidebar {
+  width: 250px;
+  background: #252526;
+  border-right: 1px solid #1e1e1e;
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+  user-select: none;
+}
+
+.sidebar-header {
+  padding: 0 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.folder-label {
+  padding: 4px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #e0e0e0;
+}
+.folder-label:hover { background: #2a2d2e; }
+
+.folder-content {
+  margin-left: 10px;
+  border-left: 1px solid #333;
+}
+
+.file-item {
+  padding: 4px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9cdcfe;
+}
+.file-item:hover { background: #2a2d2e; }
+.file-item.active { background: #37373d; color: #fff; }
+
+.explorer-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #1e1e1e;
+  overflow: hidden;
+}
+
+.editor-tabs {
+  display: flex;
+  background: #252526;
+  overflow-x: auto;
+}
+
+.tab {
+  padding: 10px 20px;
+  background: #2d2d2d;
+  color: #969696;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  border-right: 1px solid #1e1e1e;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.tab.active {
+  background: #1e1e1e;
+  color: #fff;
+  border-top: 2px solid #ff0000;
+}
+
+.breadcrumbs {
+  padding: 5px 20px;
+  font-size: 0.8rem;
+  color: #666;
+  font-family: 'Fira Code', monospace;
+  border-bottom: 1px solid #333;
+}
+
+.editor-view-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  /* Make embedded components fit nicely */
+}
+
+/* Adjust nested components within File Explorer */
+.editor-view-content .perks-techverse,
+.editor-view-content .page-section {
+  padding: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .explorer-sidebar {
+    position: absolute; /* Hide sidebar on small mobile or make collapsible */
+    display: none; /* Simplification for now, rely on tabs or just showing main */
+  }
+}
+
+/* --- TERMINAL STYLES --- */
+.terminal-trigger {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1e1e1e;
+    color: #00ffd5;
+    padding: 10px 20px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+.terminal-modal {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    background: rgba(30, 30, 30, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #ff0000;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+}
+
+.terminal-header {
+    background: #252526;
+    padding: 8px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #aaa;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    border-bottom: 1px solid #333;
+}
+
+.close-btn {
+    cursor: pointer;
+    font-weight: bold;
+}
+.close-btn:hover { color: #fff; }
+
+.terminal-body {
+    flex: 1;
+    padding: 15px 20px;
+    overflow-y: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.terminal-line { margin-bottom: 5px; }
+.terminal-line.info { color: #00ffd5; }
+.terminal-line.res { color: #aaa; margin-left: 15px; }
+.terminal-line.error { color: #ff5f56; }
+/* --- SKETCH MODE EASTER EGG --- */
+.sketch-mode {
+  filter: contrast(150%) brightness(1.2) sepia(0.3);
+  font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif !important;
+}
+
+.sketch-mode * {
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px !important;
+  box-shadow: 2px 5px 15px 0px rgba(0, 0, 0, 0.7) !important;
+  font-family: inherit !important;
+}
+
+.sketch-mode .app {
+  background-image: none !important;
+  background-color: #fff !important;
+  color: #000 !important;
+}
+
+.sketch-mode .navlink, .sketch-mode h1, .sketch-mode h2, .sketch-mode h3, .sketch-mode p {
+  color: #000 !important;
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+}
+
+.input-line input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    flex: 1;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    outline: none;
+    padding: 0;
+}
+
+.hero-split-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 2rem 4rem 2rem;
+  overflow: hidden;
+}
+
+.hero-container {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.hero-editor-pane, .hero-visual-pane {
+  flex: 1;
+  min-width: 280px; /* Reduced from 350 to fit smaller screens */
+}
+
+/* Editor Pane Styles */
+.hero-editor-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.editor-header {
+  background: #252526;
+  padding: 0.8rem;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #333;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.editor-title {
+  margin-left: 1rem;
+  color: #888;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+}
+
+.editor-content {
+  background: #1e1e1e; /* Match global bg but solid */
+  padding: 1.5rem;
+  border-radius: 0 0 8px 8px;
+  border: 1px solid #333;
+  border-top: none;
+  font-family: 'Fira Code', monospace;
+  display: flex;
+  gap: 1.5rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  margin-bottom: 2rem;
+}
+
+.line-numbers {
+  display: flex;
+  flex-direction: column;
+  color: #555;
+  text-align: right;
+  user-select: none;
+}
+
+.code-area {
+  color: #d4d4d4;
+  line-height: 1.5;
+}
+
+.code-keyword { color: #cc7832; }
+.code-var { color: #ffc66d; }
+.code-comp { color: #ffc66d; }
+.code-string { color: #98c379; }
+.code-func { color: #61afef; }
+
+.hero-cta-group {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.primary-btn {
+  background: #ff0000;
+  color: #fff;
+  border: none;
+  padding: 1rem 2rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.secondary-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #555;
+  padding: 1rem 2rem;
+  font-family: 'Fira Code', monospace;
+  border-radius: 4px;
+}
+
+.primary-btn:hover { background: #cc0000; }
+.secondary-btn:hover { background-color: #ff0000; color: white; }
+
+/* Visual Pane Styles */
+.hero-visual-pane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.visual-card {
+  width: 100%;
+  max-width: 450px;
+  height: 400px;
+  transform-style: preserve-3d;
+}
+
+.card-glass {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.card-glass h1 {
+  font-family: 'Mokoto'; /* Using your brand font */
+  font-size: 3.5rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+.glowing-orb {
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, #ff0000 0%, transparent 70%);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.2;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .hero-container {
+    flex-direction: column-reverse; /* Editor on bottom for mobile maybe? Or top. Let's keep typical stacking */
+    flex-direction: column;
+    gap: 3rem;
+  }
+  
+  .hero-visual-pane {
+    height: 300px;
+  }
+  
+  .visual-card {
+    height: 100%;
+  }
+
+  .editor-content {
+    font-size: 0.8rem; /* Smaller font on mobile */
+  }
+}
+
+/* --- PARTNERS PAGE STYLES --- */
+.partners-section {
+  padding: 100px 2rem 5rem 2rem;
+  min-height: 100vh;
+  background: #000;
+}
+
+.partners-category-title {
+  font-family: 'Mokoto';
+  color: #fff;
+  font-size: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-left: 4px solid #ff0000;
+  padding-left: 1.5rem;
+}
+
+.partners-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.partner-card-glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 380px;
+  position: relative;
+  overflow: hidden;
+  animation: pulse-border 3s infinite;
+  transition: transform 0.3s ease;
+}
+
+.partner-card-glass:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+.logo-display-box {
+  width: 100%;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 15px;
+  margin-bottom: 0.5rem;
+  background: #000;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.partner-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(1.2) contrast(1.1);
+  mix-blend-mode: screen;
+  transition: transform 0.3s ease;
+}
+
+.partner-logo-img.enlarge {
+  transform: scale(1.15);
+}
+
+@media (max-width: 768px) {
+  .partners-section {
+    padding: 80px 1rem 3rem 1rem;
+  }
+
+  .main-heading {
+    font-size: clamp(2.5rem, 8vw, 3.5rem) !important;
+  }
+
+  .partners-category-title {
+    font-size: clamp(1.8rem, 6vw, 2.2rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .partners-grid-layout {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .partner-card-glass {
+    height: 320px;
+    padding: 1.5rem;
+  }
+
+  .logo-display-box {
+    height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-heading {
+    font-size: clamp(2rem, 10vw, 2.5rem) !important;
+  }
+
+  .partners-category-title {
+    font-size: clamp(1.5rem, 8vw, 1.8rem);
+  }
+  
+  .partners-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .partner-card-glass {
+    height: auto;
+    min-height: 300px;
+    padding: 2rem;
+  }
+
+  .logo-display-box {
+    height: 240px; /* Significantly larger on mobile */
+  }
+}
+
+/* ======================================= */
+/* 30. MAGICAL EVENT CARD                  */
+/* ======================================= */
+.magical-event-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.magical-event-card {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  background: rgba(15, 10, 25, 0.85); /* Deep magical purple tint */
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 215, 0, 0.3); /* Golden border */
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 
+              0 0 30px rgba(138, 43, 226, 0.2);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  z-index: 1;
+}
+
+.magical-event-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #4b0082, #ffd700, #ff0000, #4b0082);
+  background-size: 400%;
+  z-index: -1;
+  border-radius: 22px;
+  opacity: 0.3;
+  filter: blur(5px);
+  animation: magicalBorder 10s linear infinite;
+}
+
+@keyframes magicalBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.magical-event-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 215, 0, 0.8);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 1), 
+              0 0 40px rgba(138, 43, 226, 0.4);
+}
+
+.magical-poster {
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  overflow: hidden;
+  position: relative;
+  background: #0a0510; /* Match card background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.magical-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Prevent cropping of poster text */
+  transition: transform 0.6s ease;
+}
+
+.magical-event-card:hover .magical-poster img {
+  transform: scale(1.05);
+}
+
+.magical-info {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  color: #fff;
+}
+
+.magical-hook {
+  font-family: 'Mokoto';
+  font-size: 0.9rem;
+  color: #ffd700; /* Gold */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.magical-title {
+  font-family: 'Mokoto';
+  font-size: 2.2rem;
+  color: #fff;
+  line-height: 1.2;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.magical-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 1.1rem;
+  color: #ccc;
+}
+
+.magical-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.magical-detail-item .icon {
+  font-size: 1.4rem;
+}
+
+.magical-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #aaa;
+  font-style: italic;
+}
+
+.magical-cta {
+  margin-top: 1rem;
+}
+
+.magical-btn {
+  display: inline-block;
+  background: linear-gradient(90deg, #4b0082, #ff0000);
+  color: #fff;
+  padding: 1.2rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-family: 'Mokoto';
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.magical-btn:hover {
+  background: linear-gradient(90deg, #ff0000, #4b0082);
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+  border-color: #ffd700;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .magical-event-card {
+    grid-template-columns: 1fr;
+  }
+  
+  .magical-poster {
+    min-height: 250px;
+    height: 350px; /* Reduced from 400px */
+  }
+  
+  .magical-info {
+    padding: 1.5rem; /* Reduced from 2rem */
+    gap: 1rem; /* Reduced from 1.5rem */
+  }
+  
+  .magical-title {
+    font-size: 1.6rem; /* Reduced from 1.8rem */
+  }
+
+  .magical-description {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .magical-poster {
+    height: 280px; /* Slightly shorter for small screens */
+  }
+  
+  .magical-info {
+    padding: 1.25rem;
+    gap: 0.8rem;
+  }
+  
+  .magical-title {
+    font-size: 1.4rem;
+  }
+  
+  .magical-btn {
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    width: 100%;
+  }
+}
