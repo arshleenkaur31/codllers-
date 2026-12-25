@@ -10,7 +10,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-t
 body{margin:0;background:var(--k);color:var(--w);font:17px/1.6 "Space Grotesk",sans-serif}
 body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--k);z-index:9}
 h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.1;margin:0}
-.logo{font-family:'Mokoto',Unbounded,sans-serif;line-height:1.1;margin:0}
+.logo{font-family:'Mokoto',Unbounded,sans-serif !important;font-weight:400 !important;font-size:28px !important;letter-spacing:0.06em;line-height:1.1;margin:0}
 a{color:inherit;text-decoration:none}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--r);outline-offset:4px}
 #prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:100%;background:var(--r);transform-origin:left;transform:scaleX(0);z-index:11}
